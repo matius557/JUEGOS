@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="es"><head>
+<!DOCTYPE html><!--
+  © 2026 Estudiantes del Instituto Campos · Creado junto al Prof. Lic. Matías Marcelino · CC BY-NC 4.0
+  Juego creado por estudiantes del Instituto Campos en la clase de Biología
+  del Prof. Lic. Matías Marcelino. Uso libre con fines no comerciales, citando a los autores.
+  https://creativecommons.org/licenses/by-nc/4.0/deed.es
+-->
+<html lang="es"><head>
 <meta property="og:type" content="website">
 <meta property="og:title" content="GENE QUEST: Valle Genético">
 <meta property="og:description" content="Personalizá tu personaje y aprendé genética en el Valle Genético.">
@@ -49,7 +55,11 @@ html{font-size:20px}body{font-family:'VT323',ui-monospace,Menlo,monospace}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90;transition:opacity 1.8s ease}
 .rw{display:flex;gap:8px;align-items:flex-start;margin:6px 0;text-align:left}.rw i{font-style:normal;font-size:1.6rem}
 .sci{display:block;margin:0 auto 6px;width:64px;height:96px;image-rendering:pixelated}
-</style></head><body>
+</style>
+<meta name="author" content="Estudiantes del Instituto Campos, con el Prof. Lic. Matías Marcelino">
+<meta name="copyright" content="© 2026 Estudiantes del Instituto Campos · Creado junto al Prof. Lic. Matías Marcelino · CC BY-NC 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">
+</head><body>
 <!-- INTRO: INSTITUTO CAMPOS GAMES (igual en todos los juegos) -->
 <div id="icgIntro" role="button" aria-label="Instituto Campos Games presenta. Tocá para continuar">
 <style>
@@ -497,4 +507,6 @@ g.restore();let v=g.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,Math.max(W,H)*.72
 let last=0;function frame(t){requestAnimationFrame(frame);{let w=scene=='night'?2:(scene=='run'||scene=='cut'||(scene=='play'&&Mid=='gen'))?1:0;if(w!=mood){mood=w;if(tmr)music()}}let dt=Math.min(.05,(t-last)/1000);last=t;T+=dt;let s=scn[scene];if(s){if(!(scene=='run'&&$('#pn').style.display=='flex')){s.u(dt)}s.d()}else if(scene=='char'){let c=$('#pv');if(c){withG(c.getContext('2d'),()=>{g.clearRect(0,0,16,24);ch(S.c,Math.floor(T/1.4)%4,Math.floor(T*6)%4,0)})}}}
 rs();SCR.char();requestAnimationFrame(frame);
 window.__G={S,P,inp,enter,go,get M(){return M},get O(){return O},near,interact,onAct,get scene(){return scene},get cs(){return cs},lay,get run(){return run},startRun,startCut,esc:()=>esc,IA,K,get dq(){return dq},adv,blk};
-</script></body></html>
+</script><div id="cc-autor" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;font:600 11px/1.3 system-ui,Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:12px;max-width:94vw;text-align:center;transition:opacity 1.2s">© 2026 Estudiantes del Instituto Campos · Creado junto al Prof. Lic. Matías Marcelino · CC BY-NC 4.0</div>
+<script>setTimeout(function(){var e=document.getElementById("cc-autor");if(e){e.style.opacity="0";setTimeout(function(){e.remove()},1300)}},7000);</script>
+</body></html>

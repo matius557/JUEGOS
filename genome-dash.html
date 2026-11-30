@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>GENOME DASH</title>
+<!DOCTYPE html><!--
+  © 2026 Estudiantes del Instituto Campos · Creado junto al Prof. Lic. Matías Marcelino · CC BY-NC 4.0
+  Juego creado por estudiantes del Instituto Campos en la clase de Biología
+  del Prof. Lic. Matías Marcelino. Uso libre con fines no comerciales, citando a los autores.
+  https://creativecommons.org/licenses/by-nc/4.0/deed.es
+-->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>GENOME DASH</title>
 <style>
 :root{--bg:#070b1c;--fg:#e8f3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none}
@@ -13,7 +19,11 @@ button{--c:#00e5ff;background:#0b1433;color:#eaffff;border:2px solid var(--c);bo
 input:not([type=range]){background:#0b1433;color:#fff;border:2px solid #b44bff;border-radius:8px;padding:5px;max-width:60%}table{width:92%;text-align:center}.ov h1{filter:drop-shadow(0 0 10px #b44bff)}
 button:disabled{opacity:.35}#bt{position:absolute;top:4px;right:4px;display:flex;gap:4px;font-size:clamp(11px,2vw,15px)}#bt button{padding:3px 10px}
 .g{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}ul{margin:0;text-align:left;padding-left:18px}
-</style></head><body>
+</style>
+<meta name="author" content="Estudiantes del Instituto Campos, con el Prof. Lic. Matías Marcelino">
+<meta name="copyright" content="© 2026 Estudiantes del Instituto Campos · Creado junto al Prof. Lic. Matías Marcelino · CC BY-NC 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">
+</head><body>
 <!-- INTRO: INSTITUTO CAMPOS GAMES (igual en todos los juegos) -->
 <div id="icgIntro" role="button" aria-label="Instituto Campos Games presenta. Tocá para continuar">
 <style>
@@ -405,4 +415,6 @@ function draw(t){if(st=='intro'){introDraw(t);return}
 let last=0;
 function loop(ts){const dt=Math.min((ts-last)/1000||.016,.033);last=ts;upd(dt);draw(ts/1000);requestAnimationFrame(loop)}
 build(0);st='intro';try{aud()}catch(e){}requestAnimationFrame(loop);
-</script></body></html>
+</script><div id="cc-autor" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;font:600 11px/1.3 system-ui,Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:12px;max-width:94vw;text-align:center;transition:opacity 1.2s">© 2026 Estudiantes del Instituto Campos · Creado junto al Prof. Lic. Matías Marcelino · CC BY-NC 4.0</div>
+<script>setTimeout(function(){var e=document.getElementById("cc-autor");if(e){e.style.opacity="0";setTimeout(function(){e.remove()},1300)}},7000);</script>
+</body></html>
