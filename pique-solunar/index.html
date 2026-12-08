@@ -267,6 +267,10 @@ select{border:1.5px solid #00E5FF99!important;background-color:#0B1F2C!important
 .mgrid .md.today{outline:2px solid var(--fg);outline-offset:1px}
 .mgrid .md.sel,.heat .c.bsel{box-shadow:inset 0 0 0 3px #fff}
 .bpick{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
+.rv{display:flex;flex-direction:column;gap:6px}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rvh b{font-family:var(--f-display);font-size:20px}
+.rvsp{width:100%;height:46px;display:block;margin:4px 0}
 @media (max-width:440px){form.rep{grid-template-columns:1fr}.hero .when{font-size:24px}.tabs button{font-size:12px}.tabs button .ic{display:none}.tabs button{font-size:11.5px;padding:9px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Leaflet (estilos mínimos inline) */
@@ -332,6 +336,7 @@ sp.addEventListener("click",hide);setTimeout(hide,3600);})();
       <div class="bverdict" id="bVerdict"></div>
       <div class="tline" id="tLine" aria-label="Pique 5 horas antes y 5 horas después de ahora"></div>
     </div>
+    <div class="card" id="bRiver" hidden></div>
     <div class="optbox">
       <div class="optlabel">¿Qué querés pescar?</div>
       <div class="chips" id="bSp"></div>
@@ -363,6 +368,7 @@ sp.addEventListener("click",hide);setTimeout(hide,3600);})();
     <div class="why" id="heroWhy"></div>
     <div class="hero-details" id="heroDetails"></div>
   </div>
+  <div class="card" id="aRiver" hidden></div>
 
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-semana" aria-selected="true" data-tab="semana" data-ic="grid">Semana</button>
@@ -401,7 +407,7 @@ sp.addEventListener("click",hide);setTimeout(hide,3600);})();
         <li><b>Presión:</b> bajando de a poco suma; subiendo rápido (después de un frente) resta.</li>
         <li><b>Temperatura, viento y lluvia</b> del pronóstico.</li>
       </ul>
-      <p class="muted">Datos del tiempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Mapa y capa de agua: © colaboradores de OpenStreetMap. Fotos de peces: Wikimedia Commons; el autor y la licencia figuran en cada ficha.</p>
+      <p class="muted">Datos del tiempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Caudal del río: GloFAS, Copernicus Emergency Management Service, vía Open-Meteo (CC BY 4.0). Mapa y capa de agua: © colaboradores de OpenStreetMap. Fotos de peces: Wikimedia Commons; el autor y la licencia figuran en cada ficha.</p>
       <p class="muted">La teoría solunar es una guía tradicional con evidencia científica discutida. Tomalo como orientación y cruzalo con lo que reportan los pescadores en la pestaña Pique.</p>
     </details>
   </section>
@@ -1004,6 +1010,7 @@ function scoreAt(t,day,sp){
     else if(w.C>70){s+=4;f.push({p:4,l:"Nublado ("+w.C+" %)"})}
   }
   if(cap<100&&s>cap)f.push({p:0,l:"Tope "+cap+": con la especie ausente, el resto de las condiciones no alcanza"});
+  const RV=S.river;if(RV&&RV.st==="ok"){if(RV.lvl===4)add(-12,"Río en crecida: agua sucia y fuerte correntada");else if(RV.lvl===3)add(-6,"Río alto");else if(RV.trend==="sube"&&RV.lvl>=2)add(-4,"El río viene subiendo");else if(RV.lvl===1)add(2,"Río en nivel normal");}
   return{s:Math.round(clamp(Math.min(s,cap),0,100)),f};
 }
 function pick(a,b){return !a||b.p>a.p?b:a}
@@ -1157,7 +1164,7 @@ function fillLoc(){
 async function setLoc(loc){
   S.loc=loc;lsSet("pq_loc",loc);fillLoc();S.selHour=null;
   build();renderAll();
-  await loadWeather();build();renderAll();renderReports();
+  await loadWeather();build();renderAll();renderReports();loadRiver();
   if(S.map)S.map.setView([loc.lat,loc.lon],S.map.getZoom());
 }
 $("#loc").addEventListener("change",e=>{if(e.target.value!=="c")setLoc(PLACES[+e.target.value])});
@@ -1559,6 +1566,50 @@ function drawZones(fit){
 fillZoneSp();
 
 
+
+/* ---------- Estado del río (caudal GloFAS vía Open-Meteo) ---------- */
+S.river=null;
+async function loadRiver(){
+  const {lat,lon}=S.loc,key="pq_rv_"+lat.toFixed(2)+"_"+lon.toFixed(2),c=lsGet(key);
+  if(c&&Date.now()-c.at<6*H){S.river=c.r;renderRiver();build();renderAll();return}
+  S.river={st:"loading"};renderRiver();
+  try{
+    const ds=[-0.05,0,0.05],la=[],lo=[];ds.forEach(a=>ds.forEach(b=>{la.push((lat+a).toFixed(3));lo.push((lon+b).toFixed(3))}));
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+    const r1=await fetch("https://flood-api.open-meteo.com/v1/flood?latitude="+la.join(",")+"&longitude="+lo.join(",")+"&daily=river_discharge&past_days=10&forecast_days=1",{signal:ctl.signal});
+    if(!r1.ok)throw 0;let a1=await r1.json();if(!Array.isArray(a1))a1=[a1];
+    let best=null;a1.forEach(x=>{const v=((x.daily||{}).river_discharge||[]).filter(q=>q!=null);const m=v.length?v.reduce((p,q)=>p+q,0)/v.length:0;if(!best||m>best.m)best={m,lat:x.latitude,lon:x.longitude}});
+    if(!best||best.m<20){clearTimeout(to);S.river={st:"none"};lsSet(key,{at:Date.now(),r:S.river});renderRiver();return}
+    const today=new Date(),iso=t=>new Date(t).toISOString().slice(0,10),ts=iso(today),end=iso(today.getTime()+10*864e5);
+    const r2=await fetch("https://flood-api.open-meteo.com/v1/flood?latitude="+best.lat+"&longitude="+best.lon+"&daily=river_discharge&start_date=2016-01-01&end_date="+end,{signal:ctl.signal});clearTimeout(to);
+    if(!r2.ok)throw 0;const d=(await r2.json()).daily,tt=d.time,qq=d.river_discharge,mm=ts.slice(5,7),from=iso(today.getTime()-14*864e5);
+    const hist=[],fut=[],past=[];let now=null;
+    tt.forEach((t,i)=>{const q=qq[i];if(q==null)return;if(t<ts.slice(0,4)+"-01-01"&&t.slice(5,7)===mm)hist.push(q);if(t===ts)now=q;if(t>ts)fut.push({t,q});else if(t>=from)past.push({t,q})});
+    if(now==null||hist.length<30)throw 0;
+    hist.sort((a,b)=>a-b);const pc=x=>hist[Math.min(hist.length-1,Math.floor(hist.length*x))];
+    const p10=pc(.1),p50=pc(.5),p75=pc(.75),p90=pc(.9);
+    const peak=fut.reduce((m,x)=>x.q>m.q?x:m,{q:now,t:ts});
+    const trend=(peak.q-now)/now>0.15?"sube":(fut.length&&(fut[fut.length-1].q-now)/now<-0.15)?"baja":"estable";
+    const lv=now>=p90*1.25?4:now>=p90?3:now>=p75?2:now<=p10?0:1;
+    S.river={st:"ok",now,p10,p50,p90,lvl:lv,trend,peak,series:past.concat(fut)};
+    lsSet(key,{at:Date.now(),r:S.river});
+  }catch(e){S.river=c?c.r:{st:"off"}}
+  renderRiver();build();renderAll();
+}
+const RLV=["Bajo","Normal","Algo alto","Alto","Crecida"],RLC=["var(--c1)","var(--c2)","var(--c1)","var(--accent)","var(--c0)"];
+function riverHtml(){
+  const R=S.river;if(!R||R.st==="none")return"";
+  if(R.st==="loading")return'<div class="rv"><div class="rvh"><b>Estado del río</b></div><span class="small muted">Consultando…</span></div>';
+  if(R.st==="off")return'<div class="rv"><div class="rvh"><b>Estado del río</b></div><span class="small muted">No se pudo consultar ahora. Necesita internet: abrí la app desde su enlace.</span></div>';
+  const v=R.series.map(x=>x.q),mx=Math.max(...v,R.p90)*1.08,mn=Math.min(...v,R.p50)*0.8,W=260,Hh=46,X=i=>(i/Math.max(1,v.length-1)*W).toFixed(1),Y=q=>(Hh-(q-mn)/(mx-mn)*Hh).toFixed(1);
+  const ti=R.series.findIndex(x=>x.t>=new Date().toISOString().slice(0,10));
+  const sp='<svg viewBox="0 0 '+W+' '+Hh+'" class="rvsp" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="'+W+'" y1="'+Y(R.p90)+'" y2="'+Y(R.p90)+'" stroke="var(--c0)" stroke-dasharray="4 4" stroke-width="1"/><line x1="0" x2="'+W+'" y1="'+Y(R.p50)+'" y2="'+Y(R.p50)+'" stroke="var(--muted)" stroke-dasharray="2 4" stroke-width="1"/><polyline fill="none" stroke="var(--cyan)" stroke-width="2" points="'+v.map((q,i)=>X(i)+","+Y(q)).join(" ")+'"/>'+(ti>=0?'<line x1="'+X(ti)+'" x2="'+X(ti)+'" y1="0" y2="'+Hh+'" stroke="var(--fg)" stroke-width="1"/>':"")+"</svg>";
+  const tr=R.trend==="sube"?"▲ Puede subir: hasta "+Math.round(R.peak.q)+" m³/s el "+dayLbl(new Date(R.peak.t+"T12:00").getTime()):R.trend==="baja"?"▼ Va bajando en los próximos días":"● Estable en los próximos días";
+  return'<div class="rv"><div class="rvh"><b>Estado del río</b><span class="pill" style="background:'+RLC[R.lvl]+';color:#04202A">'+RLV[R.lvl]+'</span></div>'
+   +'<div class="small">Caudal hoy: <b class="mono">'+Math.round(R.now)+' m³/s</b> · lo normal en este mes: '+Math.round(R.p50)+' m³/s</div><div class="small" style="color:'+(R.trend==="sube"?"var(--accent)":"var(--muted)")+'">'+tr+"</div>"+sp
+   +'<div class="small muted">Línea gris: caudal normal del mes. Línea roja: caudal alto. Estimación del modelo GloFAS (Copernicus); no registra al momento cuándo una represa abre compuertas. Ante dudas, consultá a Prefectura o al CECOED.</div></div>';
+}
+function renderRiver(){const h=riverHtml();["#bRiver","#aRiver"].forEach(id=>{const el=document.querySelector(id);if(el){el.innerHTML=h;el.hidden=!h}})}
 /* ---------- Modo básico ---------- */
 const solCache={};
 function solFor(t0){const k=t0+"|"+S.loc.lat+","+S.loc.lon;if(!solCache[k])solCache[k]=solunarDay(t0,S.loc.lat,S.loc.lon);return solCache[k]}
@@ -1618,7 +1669,7 @@ $("#basic").addEventListener("click",e=>{
 });
 /* ---------- Inicio ---------- */
 fillLoc();build();renderAll();renderReports();
-loadWeather().then(()=>{build();renderAll()});
+loadWeather().then(()=>{build();renderAll()});loadRiver();
 setInterval(()=>{build();renderHeat();renderBest();renderHero();renderBasic()},10*MIN);
 setMode(S.mode);
 </script>
