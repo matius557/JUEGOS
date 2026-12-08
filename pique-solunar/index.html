@@ -267,6 +267,7 @@ select{border:1.5px solid #00E5FF99!important;background-color:#0B1F2C!important
 .mgrid .md.today{outline:2px solid var(--fg);outline-offset:1px}
 .mgrid .md.sel,.heat .c.bsel{box-shadow:inset 0 0 0 3px #fff}
 .bpick{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
+.privacy{border:1.5px solid var(--good)!important;background:color-mix(in oklab,var(--good) 8%,var(--card))!important}
 .rv{display:flex;flex-direction:column;gap:6px}
 .rvh{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .rvh b{font-family:var(--f-display);font-size:20px}
@@ -375,7 +376,7 @@ sp.addEventListener("click",hide);setTimeout(hide,3600);})();
     <button role="tab" id="t-dia" aria-selected="false" data-tab="dia" data-ic="chart">Día</button>
     <button role="tab" id="t-peces" aria-selected="false" data-tab="peces" data-ic="fish">Peces</button>
     <button role="tab" id="t-mapa" aria-selected="false" data-tab="mapa" data-ic="map">Mapa</button>
-    <button role="tab" id="t-reportes" aria-selected="false" data-tab="reportes" data-ic="book">Pique</button>
+    <button role="tab" id="t-reportes" aria-selected="false" data-tab="reportes" data-ic="book">Bitácora</button>
   </nav>
 
   <!-- SEMANA -->
@@ -467,29 +468,40 @@ sp.addEventListener("click",hide);setTimeout(hide,3600);})();
 
   <!-- REPORTES -->
   <section class="panel" id="p-reportes" hidden>
+    <div class="card privacy">
+      <h3 data-ic="shield">Tu bitácora es privada</h3>
+      <p class="small" style="margin:6px 0 0">Tus capturas y tus puntos de pesca quedan guardados <b>solo en este teléfono</b>. No se envían a ningún servidor ni los ven otros pescadores.</p>
+      <p class="small muted" style="margin:6px 0 0">Si en el futuro la app ofrece aportar datos para estudios científicos sobre los peces, va a ser opcional y solo con tu permiso. Aun así, tus puntos de pesca nunca se mostrarán a otros pescadores.</p>
+    </div>
     <div class="card">
       <h2>Registrar captura</h2>
-      <p class="small muted" id="storeNote" style="margin:4px 0 12px"></p>
+      <p class="small muted" style="margin:4px 0 12px">La app guarda sola la fecha, la hora y las condiciones de ese momento: luna, presión, temperatura, viento y estado del río.</p>
       <form class="rep" id="repForm">
         <label>Especie<select id="rSp"></select></label>
-        <label>Carnada o señuelo<input id="rBait" placeholder="Ej: paseante 11 cm, rana de goma, lombriz"></label>
         <label>Cantidad<input id="rN" type="number" min="0" max="200" value="1" inputmode="numeric"></label>
         <label>Peso mayor (kg)<input id="rKg" type="number" min="0" max="80" step="0.1" inputmode="decimal" placeholder="Ej: 2.8"></label>
-        <label class="full">Nota<textarea id="rNote" rows="2" placeholder="profundidad, orilla, cómo estaba el agua…"></textarea></label>
+        <label>Largo mayor (cm)<input id="rCm" type="number" min="0" max="300" step="1" inputmode="numeric" placeholder="Ej: 45"></label>
+        <label>Técnica<select id="rTec"><option value="">Sin indicar</option><option>Fondo</option><option>Flote / boya</option><option>Línea de boyas</option><option>Señuelo / spinning</option><option>Carnada viva</option><option>Mosca</option></select></label>
+        <label>Profundidad (m)<input id="rDep" type="number" min="0" max="60" step="0.5" inputmode="decimal" placeholder="opcional"></label>
+        <label class="full">Carnada o señuelo<input id="rBait" placeholder="Ej: paseante 11 cm, rana de goma, lombriz"></label>
+        <label class="full">¿Cuándo?<input id="rWhen" type="datetime-local"></label>
+        <label class="full">Nota<textarea id="rNote" rows="2" placeholder="orilla o embarcado, cómo estaba el agua, fondo…"></textarea></label>
         <div class="full picked" id="rWhere"></div>
         <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" type="button" id="rPickMap">Elegir punto en el mapa</button>
-          <button class="btn primary" type="submit" data-ic="book">Guardar en la bitácora</button>
+          <button class="btn" type="button" id="rGps" data-ic="target">Usar mi ubicación exacta</button>
+          <button class="btn" type="button" id="rPickMap" data-ic="map">Elegir punto en el mapa</button>
+          <button class="btn primary" type="submit" data-ic="book">Guardar en mi bitácora</button>
         </div>
       </form>
     </div>
     <div class="card">
-      <h3>Qué está saliendo cerca (30 km, últimos 14 días)</h3>
-      <div class="hot" id="hot" style="margin-top:8px"></div>
+      <h3 data-ic="chart">Mis patrones</h3>
+      <div id="myStats" style="margin-top:8px"></div>
     </div>
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Reportes</h3><div class="chips" id="spFilter"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Mis capturas</h3><div class="chips" id="spFilter"></div></div>
       <div id="repList" style="margin-top:6px"></div>
+      <div class="btnrow" style="margin-top:10px"><button class="btn" type="button" id="rExport" data-ic="book">Guardar copia (CSV)</button></div>
     </div>
   </section>
   </div>
@@ -1244,76 +1256,81 @@ $("#waterBtn").addEventListener("click",async()=>{
 });
 
 /* ---------- Reportes ---------- */
-function allReports(){
-  const list=S.store==="db"?S.shared:S.local;
-  return list.slice().sort((a,b)=>b.t-a.t);
-}
+function allReports(){return S.local.slice().sort((a,b)=>b.t-a.t)}
 function renderWhere(){
   const p=S.pick||{lat:S.loc.lat,lon:S.loc.lon};
-  $("#rWhere").textContent="Lugar del reporte: "+(S.pick?"punto del mapa ":"lugar elegido arriba ")+"("+p.lat+", "+p.lon+")";
+  $("#rWhere").textContent="Lugar: "+(S.pick?(S.pick.gps?"tu ubicación GPS":"punto elegido en el mapa"):"lugar elegido arriba")+" ("+p.lat+", "+p.lon+")"+(S.pick&&S.pick.acc?" · precisión ±"+S.pick.acc+" m":"");
 }
+function localISO(t){const d=new Date(t-new Date(t).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)}
+function condAt(t,lat,lon){
+  const il=moonIllum(t),w=wxAt(t),w3=wxAt(t-3*H),c={moon:phaseName(il.phase),illum:Math.round(il.fraction*100)};
+  if(w){c.T=w.T!=null?Math.round(w.T*10)/10:null;c.P=w.P!=null?Math.round(w.P):null;c.W=w.W!=null?Math.round(w.W):null;c.C=w.C;if(w3&&w.P!=null&&w3.P!=null)c.dP=Math.round((w.P-w3.P)*10)/10}
+  const R=S.river;if(R&&R.st==="ok"&&Math.abs(t-Date.now())<2*864e5){c.river=RLV[R.lvl];c.Q=Math.round(R.now)}
+  try{c.score=hourScore(t,null).s}catch(e){}
+  return c;
+}
+function condTxt(c){if(!c)return"";const a=[c.moon+" ("+c.illum+" %)"];if(c.P!=null)a.push(c.P+" hPa"+(c.dP!=null?(c.dP<=-0.8?" bajando":c.dP>=0.8?" subiendo":" estable"):""));if(c.T!=null)a.push(c.T+" °C");if(c.W!=null)a.push("viento "+c.W+" km/h");if(c.river)a.push("río "+c.river.toLowerCase());return a.join(" · ")}
 function renderReports(){
-  $("#storeNote").textContent=S.store==="db"
-    ?"Tus reportes se comparten con todas las personas que abren esta app desde el mismo enlace."
-    :"En esta copia los reportes se guardan solo en este teléfono. Para compartirlos con otros pescadores hace falta publicar la app con un servidor.";
   if(!$("#rSp").options.length)$("#rSp").innerHTML=SPECIES.map(([c,l])=>'<option value="'+c+'">'+c+(l?" ("+l+")":"")+"</option>").join("");
+  if(!$("#rWhen").value)$("#rWhen").value=localISO(Date.now());
   renderWhere();
   const all=allReports();
   const sps=[...new Set(all.map(r=>r.sp))];
-  $("#spFilter").innerHTML=['<button type="button" class="chip" data-sp="" aria-pressed="'+(!S.spf)+'">Todas</button>'].concat(sps.map(s=>'<button type="button" class="chip" data-sp="'+esc(s)+'" aria-pressed="'+(S.spf===s)+'">'+esc(s)+"</button>")).join("");
+  $("#spFilter").innerHTML=['<button type="button" class="chip" data-sp="" aria-pressed="'+(!S.spf)+'">Todas</button>'].concat(sps.map(x=>'<button type="button" class="chip" data-sp="'+esc(x)+'" aria-pressed="'+(S.spf===x)+'">'+esc(x)+"</button>")).join("");
   const list=all.filter(r=>!S.spf||r.sp===S.spf);
-  $("#repList").innerHTML=list.length?list.slice(0,60).map(r=>{
-    const km=distKm(S.loc.lat,S.loc.lon,r.lat,r.lon);
-    const mine=S.store==="db"?r.owner===S.uid:true;
-    return '<div class="rep-item"><span class="sp">'+esc(r.sp)+(SCI[r.sp]?' <span class="sci">'+SCI[r.sp]+'</span>':"")+' <span class="mono small">× '+esc(r.n)+(r.kg?" · "+esc(r.kg)+" kg":"")+'</span></span>'+
-      (mine?'<button class="btn small" type="button" data-del="'+esc(r.id)+'">Borrar</button>':"<span></span>")+
-      '<div class="meta">'+dayLbl(r.t)+" "+hm(r.t)+" · a "+km.toFixed(km<10?1:0)+" km"+(r.bait?" · "+esc(r.bait):"")+(r.note?"<br>"+esc(r.note):"")+"</div></div>"}).join("")
-    :'<p class="muted">Todavía no hay reportes. El primero que cargues aparece acá y en el mapa.</p>';
-  // zona caliente
-  const near=all.filter(r=>Date.now()-r.t<14*24*H&&distKm(S.loc.lat,S.loc.lon,r.lat,r.lon)<=30);
-  const cnt={};near.forEach(r=>{cnt[r.sp]=(cnt[r.sp]||0)+(+r.n||1)});
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  $("#hot").innerHTML=top.length?top.map(([s,n])=>"<div><b>"+n+"</b><span class='small'>"+esc(s)+"</span></div>").join(""):'<p class="muted small">Sin reportes cerca en las últimas dos semanas.</p>';
-  drawReportsOnMap();
+  $("#repList").innerHTML=list.length?list.slice(0,100).map(r=>{
+    const det=[r.kg?r.kg+" kg":"",r.cm?r.cm+" cm":"",r.tec||"",r.dep!=null?r.dep+" m de profundidad":"",r.bait||""].filter(Boolean).map(esc).join(" · ");
+    return '<div class="rep-item"><span class="sp">'+esc(r.sp)+(SCI[r.sp]?' <span class="sci">'+SCI[r.sp]+'</span>':"")+' <span class="mono small">× '+esc(r.n)+'</span></span><button class="btn small" type="button" data-del="'+esc(r.id)+'">Borrar</button>'+
+      '<div class="meta"><b>'+dayLbl(r.t)+" "+hm(r.t)+"</b>"+(det?" · "+det:"")+(r.c?'<br><span style="color:var(--cyan)">'+esc(condTxt(r.c))+"</span>":"")+(r.note?"<br>"+esc(r.note):"")+"</div></div>"}).join("")
+    :'<p class="muted">Todavía no registraste capturas. La primera aparece acá y en el mapa.</p>';
+  renderStats(all);drawReportsOnMap();
+}
+function renderStats(all){
+  const box=$("#myStats");const rs=all.filter(r=>!S.spf||r.sp===S.spf);
+  if(rs.length<3){box.innerHTML='<p class="small muted" style="margin:0">Con 3 o más capturas registradas, acá vas a ver tus propios patrones: en qué horario, con qué luna y con qué presión te va mejor.</p>';return}
+  const cnt=(f)=>{const m={};rs.forEach(r=>{const k=f(r);if(k)m[k]=(m[k]||0)+(+r.n||1)});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const band=r=>{const h=new Date(r.t).getHours();return h<6?"Madrugada (0 a 6 h)":h<12?"Mañana (6 a 12 h)":h<19?"Tarde (12 a 19 h)":"Noche (19 a 24 h)"};
+  const moonG=r=>{if(!r.c)return null;const m=r.c.moon;return /nueva/i.test(m)?"Luna nueva":/llena/i.test(m)?"Luna llena":/creciente/i.test(m)?"Luna creciente":"Luna menguante"};
+  const pres=r=>r.c&&r.c.dP!=null?(r.c.dP<=-0.8?"Presión bajando":r.c.dP>=0.8?"Presión subiendo":"Presión estable"):null;
+  const tec=r=>r.tec||null,mes=r=>MES[new Date(r.t).getMonth()];
+  const row=(t,arr)=>{if(!arr.length)return"";const tot=arr.reduce((a,b)=>a+b[1],0);return'<div class="frow"><span>'+t+"</span><p>"+arr.slice(0,3).map(([k,n])=>'<b>'+esc(k)+"</b> "+Math.round(n/tot*100)+" %").join(" · ")+"</p></div>"};
+  box.innerHTML='<p class="small muted" style="margin:0 0 6px">Sobre '+rs.length+" registros"+(S.spf?" de "+esc(S.spf):"")+" (porcentaje de peces sacados).</p>"
+    +(S.spf?"":row("Especies",cnt(r=>r.sp)))+row("Horario",cnt(band))+row("Luna",cnt(moonG))+row("Presión",cnt(pres))+row("Técnica",cnt(tec))+row("Meses",cnt(mes));
 }
 $("#spFilter").addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(!b)return;S.spf=b.dataset.sp||null;renderReports()});
 $("#rPickMap").addEventListener("click",()=>{showTab("mapa");toast("Tocá el lugar donde pescaste")});
-$("#repForm").addEventListener("submit",async e=>{
+$("#rGps").addEventListener("click",()=>{
+  if(!navigator.geolocation){toast("Este navegador no da la ubicación.");return}
+  toast("Buscando tu ubicación…");
+  navigator.geolocation.getCurrentPosition(p=>{S.pick={lat:+p.coords.latitude.toFixed(5),lon:+p.coords.longitude.toFixed(5),gps:true,acc:Math.round(p.coords.accuracy)};renderWhere();toast("Ubicación tomada")},
+    ()=>toast("No se pudo leer la ubicación. Elegí el punto en el mapa."),{enableHighAccuracy:true,timeout:15000});
+});
+$("#repForm").addEventListener("submit",e=>{
   e.preventDefault();
   const p=S.pick||{lat:S.loc.lat,lon:S.loc.lon};
-  const kg=parseFloat($("#rKg").value);
-  const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sp:$("#rSp").value,bait:$("#rBait").value.trim().slice(0,60),
-    n:clamp(parseInt($("#rN").value)||0,0,200),kg:isFinite(kg)?Math.round(kg*10)/10:null,note:$("#rNote").value.trim().slice(0,200),lat:p.lat,lon:p.lon,t:Date.now()};
-  if(S.store==="db"){
-    const mine=S.shared.filter(x=>x.owner===S.uid).map(({owner,...x})=>x);
-    const items=[r,...mine].slice(0,60);
-    try{await S.db.collection("reportes").doc(S.uid).set({items});toast("Reporte compartido")}
-    catch(err){toast("No se pudo guardar el reporte. Probá de nuevo.");return}
-  }else{S.local.unshift(r);S.local=S.local.slice(0,200);lsSet("pq_reports",S.local);toast("Reporte guardado en este teléfono");renderReports()}
-  $("#rBait").value="";$("#rNote").value="";$("#rKg").value="";$("#rN").value="1";
+  const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
+  const when=$("#rWhen").value?new Date($("#rWhen").value).getTime():Date.now();
+  const t=isFinite(when)?Math.min(when,Date.now()):Date.now();
+  const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sp:$("#rSp").value,n:clamp(parseInt($("#rN").value)||0,0,200),
+    kg:num("#rKg")!=null?Math.round(num("#rKg")*10)/10:null,cm:num("#rCm"),tec:$("#rTec").value,dep:num("#rDep"),
+    bait:$("#rBait").value.trim().slice(0,60),note:$("#rNote").value.trim().slice(0,300),lat:p.lat,lon:p.lon,gps:!!p.gps,t,c:condAt(t,p.lat,p.lon)};
+  S.local.unshift(r);S.local=S.local.slice(0,1000);lsSet("pq_reports",S.local);toast("Guardado en tu bitácora (solo en este teléfono)");
+  ["#rBait","#rNote","#rKg","#rCm","#rDep"].forEach(id=>$(id).value="");$("#rN").value="1";$("#rWhen").value=localISO(Date.now());S.pick=null;renderReports();
 });
-$("#repList").addEventListener("click",async e=>{
+$("#repList").addEventListener("click",e=>{
   const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del;
   if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="¿Seguro?";setTimeout(()=>{b.dataset.armed="";b.textContent="Borrar"},3000);return}
-  if(S.store==="db"){
-    const items=S.shared.filter(x=>x.owner===S.uid&&x.id!==id).map(({owner,...x})=>x);
-    try{await S.db.collection("reportes").doc(S.uid).set({items})}catch(err){toast("No se pudo borrar")}
-  }else{S.local=S.local.filter(x=>x.id!==id);lsSet("pq_reports",S.local);renderReports()}
+  S.local=S.local.filter(x=>x.id!==id);lsSet("pq_reports",S.local);renderReports();
 });
-
-/* Reportes compartidos cuando corre dentro de Claude */
-(async()=>{
-  if(!window.claude||!window.claude.use)return;
-  try{
-    const db=await window.claude.use("db"),user=await window.claude.use("user");
-    if(!db||!user)return;const uid=await user.id();if(!uid)return;
-    S.db=db;S.uid=uid;S.store="db";renderReports();
-    db.collection("reportes").onSnapshot(snap=>{
-      const all=[];snap.docs.forEach(d=>{const b=d.data();if(b&&Array.isArray(b.items))b.items.forEach(it=>{if(it&&typeof it==="object"&&isFinite(it.lat)&&isFinite(it.lon)&&isFinite(it.t))all.push({...it,sp:String(it.sp||"Otra"),owner:d.id})})});
-      S.shared=all;renderReports();
-    },()=>{});
-  }catch(err){}
-})();
+$("#rExport").addEventListener("click",()=>{
+  const all=allReports();if(!all.length){toast("Todavía no hay capturas para guardar.");return}
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const head=["fecha","hora","especie","cantidad","peso_kg","largo_cm","tecnica","profundidad_m","carnada","latitud","longitud","luna","iluminacion_%","presion_hPa","cambio_presion_3h","temperatura_C","viento_kmh","rio","caudal_m3s","nota"];
+  const rows=all.map(r=>{const c=r.c||{},d=new Date(r.t);return[d.toLocaleDateString("es-UY"),hm(r.t),r.sp,r.n,r.kg,r.cm,r.tec,r.dep,r.bait,r.lat,r.lon,c.moon,c.illum,c.P,c.dP,c.T,c.W,c.river,c.Q,r.note].map(q).join(",")});
+  const blob=new Blob(["﻿"+head.join(",")+"\n"+rows.join("\n")],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bitacora-pique.csv";document.body.appendChild(a);a.click();a.remove();
+  toast("Si no se descargó, abrí la app desde su enlace en el navegador.");
+});
 
 /* ---------- Especies: selector, fichas y zonas ---------- */
 function setSp(id){
