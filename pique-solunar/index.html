@@ -268,6 +268,8 @@ select{border:1.5px solid #00E5FF99!important;background-color:#0B1F2C!important
 .mgrid .md.sel,.heat .c.bsel{box-shadow:inset 0 0 0 3px #fff}
 .bpick{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
 .privacy{border:1.5px solid var(--good)!important;background:color-mix(in oklab,var(--good) 8%,var(--card))!important}
+.mapblock{position:absolute;left:12px;right:12px;bottom:34px;z-index:1200;background:#0F172Af2;border:1.5px solid var(--warn);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--fg)}
+.mapblock b{color:var(--warn)}
 .rv{display:flex;flex-direction:column;gap:6px}
 .rvh{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .rvh b{font-family:var(--f-display);font-size:20px}
@@ -1210,7 +1212,7 @@ function initMap(){
   if(typeof L==="undefined"){$("#map").innerHTML='<div class="nomap">No se pudo cargar el mapa. Bajá el archivo y abrilo en el navegador del celular con internet.</div>';return}
   const m=L.map("map",{zoomControl:true}).setView([S.loc.lat,S.loc.lon],12);
   const tl=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(m);
-  tl.on("tileerror",()=>{tileErrors++;if(tileErrors>3&&!tileOk)$("#mapHint").textContent="Los mosaicos del mapa no cargan en esta vista. Bajá el archivo y abrilo en el navegador para ver el mapa completo. Igual podés marcar puntos."});
+  tl.on("tileerror",()=>{tileErrors++;if(tileErrors>3&&!tileOk&&!document.getElementById("mapBlocked")){document.getElementById("map").insertAdjacentHTML("beforeend",'<div id="mapBlocked" class="mapblock"><b>El fondo del mapa no puede cargar acá</b><span>Dentro de Claude el mapa queda bloqueado. Abrí la app desde su enlace en el navegador del celular:</span><span class="mono">matius557.github.io/JUEGOS/pique-solunar</span><span>Igual se ven las regiones de pesca y podés marcar puntos.</span></div>')}});
   tl.on("tileload",()=>tileOk++);
   S.layers.zones=L.layerGroup().addTo(m);S.layers.reports=L.layerGroup().addTo(m);S.layers.water=L.layerGroup().addTo(m);S.layers.pick=L.layerGroup().addTo(m);
   m.on("click",ev=>{
@@ -1225,7 +1227,7 @@ function initMap(){
     if(a)a.onclick=()=>{setLoc({name:"Punto ("+S.pick.lat+", "+S.pick.lon+")",lat:S.pick.lat,lon:S.pick.lon});showTab("semana");toast("Pronóstico para el punto elegido")};
     if(b)b.onclick=()=>{showTab("reportes");$("#rSp").focus()};
   });
-  S.map=m;drawReportsOnMap();drawZones();setTimeout(()=>m.invalidateSize(),60);
+  S.map=m;drawReportsOnMap();if(S.sp)$("#zoneSp").value=S.sp;drawZones(true);setTimeout(()=>m.invalidateSize(),60);
 }
 function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#D9531C"}
 function drawReportsOnMap(){
@@ -1570,7 +1572,7 @@ function drawZones(fit){
   for(const k in REG){const z=REG[k];bounds.push(...z.poly);
     if(id){const r=levelAt(id,k,mo);const pop="<b>"+z.n+"</b><br>"+FISHBY[id].n+": "+ABN[r.lv]+(r.sm?(r.lv?" (entra de "+monthsTxt(r.sm)+")":"<br>Solo entra de "+monthsTxt(r.sm)+"; ahora está fuera de temporada."):"");
       L.polygon(z.poly,{color:r.lv?ABC[r.lv]:"#64748B",weight:1.2,dashArray:r.lv?null:"4 4",fillColor:r.lv?ABC[r.lv]:"#0F172A",fillOpacity:r.lv?.42:.15}).bindPopup(pop).addTo(S.layers.zones);}
-    else{const sp=FISH.filter(f=>(LEV[f.id]||{})[k]).map(f=>f.n).join(", ");L.polygon(z.poly,{color:"#94A3B8",weight:1,fillColor:"#94A3B8",fillOpacity:.06}).bindPopup("<b>"+z.n+"</b><br>"+sp).addTo(S.layers.zones);}
+    else{const sp=FISH.filter(f=>(LEV[f.id]||{})[k]).map(f=>f.n).join(", ");L.polygon(z.poly,{color:"#00E5FF",weight:1.2,fillColor:"#00E5FF",fillOpacity:.12}).bindPopup("<b>"+z.n+"</b><br>"+sp).addTo(S.layers.zones);}
   }
   HOT.filter(h=>!id||h.lv[id]).forEach(h=>{const lv=id?h.lv[id]:Math.max(...Object.values(h.lv));
     L.circleMarker([h.lat,h.lon],{radius:10,color:"#fff",weight:2,fillColor:ABC[lv],fillOpacity:.95}).addTo(S.layers.zones)
