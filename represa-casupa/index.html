@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Represa de Casupá</title>
+<meta name="claude:search" content="Expediente de la represa de Casupá en Florida, Uruguay: qué propone OSE, cronología, préstamo de CAF, licitación, autorización ambiental, área protegida, reclamos de vecinos y productores, demanda judicial e impacto fiscal. Página de lectura con secciones desplegables, cifras clave y fuentes enlazadas. Similar a un dossier o ficha de análisis de política pública.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE trabajo: expediente para analizar
+   IDEA una ficha técnica de obra hidráulica, con el agua y el campo como colores
+   PICTURE barras de embalse (Casupá vs Paso Severino) y desglose del préstamo
+   COLOUR blanco, tinta casi negra, azul río #0a5cff, verde campo #00a05a, ámbar #ffb400 para alertas
+   TYPE Figtree 800 títulos + Figtree texto
+   LAYOUT título y conclusión arriba, cifras en fila, gráfico; luego desplegables a ancho completo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101418,#e9edf2);--mut:light-dark(#4a5560,#a3adb8);--line:light-dark(#dde3ea,#2a313a);--blue:light-dark(#0a5cff,#5b93ff);--green:light-dark(#00a05a,#3cc985);--amber:light-dark(#b97f00,#ffc23d);--red:light-dark(#d0261f,#ff6a63);--panel:light-dark(#f4f7fb,#161b22);--wash:light-dark(#eaf1ff,#14213a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--wash);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.date{color:var(--mut);font-size:14px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chart h3{font-size:17px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) max-content;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:26px;background:var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar i.g{background:var(--green)}
+.bar i.a{background:var(--amber)}
+.row em{font-style:normal;font-weight:600;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:28px}
+.st{border-left:4px solid var(--blue);padding:8px 12px;background:var(--panel)}
+.st.warn{border-color:var(--amber)}
+.st.no{border-color:var(--red)}
+.st.ok{border-color:var(--green)}
+.st b{display:block;font-size:15px}
+.st span{font-size:14px;color:var(--mut)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary h2{font-size:clamp(20px,2.4vw,26px);margin:0;letter-spacing:-.01em;line-height:1.2}
+summary small{display:block;font-size:15px;color:var(--mut);font-weight:400;margin-top:4px}
+summary::after{content:"+";font-size:28px;font-weight:600;color:var(--blue);line-height:1}
+details[open] summary::after{content:"−"}
+.body{padding:0 0 24px;max-width:860px}
+.body p,.body li{font-size:16px}
+.body ul{padding-left:1.2em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td.d{white-space:nowrap;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:16px}
+.src{font-size:14px}
+.src a{color:var(--blue);overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;background:var(--panel);border:1px solid var(--line);margin-right:4px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+button{font:600 15px Figtree,system-ui,sans-serif;padding:10px 14px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}.row{grid-template-columns:7em minmax(0,1fr) max-content}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap">
+  <p class="date">Situación al 11 de diciembre de 2026</p>
+  <h1>Represa de Casupá: la obra avanza, pero sin permiso ambiental ni acuerdo con los vecinos</h1>
+  <p class="lead">OSE ya tiene el préstamo de CAF y abrió las ofertas de cuatro consorcios. La adjudicación depende de la Autorización Ambiental Previa, que todavía no está. Productores, gremiales rurales y partidos de oposición piden frenarla y hay una demanda judicial en curso.</p>
+  <div class="kpis">
+   <div class="kpi"><b>US$ 130 M</b><span>préstamo CAF (dólares corrientes)</span></div>
+   <div class="kpi"><b>118 hm³</b><span>agua que almacenaría</span></div>
+   <div class="kpi"><b>2.126 ha</b><span>se inundan de forma permanente</span></div>
+   <div class="kpi"><b>426 ha</b><span>de monte nativo a talar</span></div>
+   <div class="kpi"><b>4</b><span>ofertas abiertas el 23/11/2026</span></div>
+  </div>
+  <div class="grid2">
+   <div class="chart">
+    <h3>Casupá guardaría casi el doble que Paso Severino</h3>
+    <div class="row"><span>Casupá</span><div class="bar"><i style="width:100%"></i></div><em>118 hm³</em></div>
+    <div class="row"><span>Paso Severino</span><div class="bar"><i class="g" style="width:57%"></i></div><em>≈ 67 hm³</em></div>
+    <p class="note">hm³ = millones de m³. Con la obra, el sistema metropolitano pasaría de unos 100 a más de 200 hm³ de reserva de agua dulce, según OSE.</p>
+   </div>
+   <div class="chart">
+    <h3>En qué se usa el préstamo de CAF</h3>
+    <div class="row"><span>Obra</span><div class="bar"><i style="width:84.6%"></i></div><em>US$ 110 M</em></div>
+    <div class="row"><span>Expropiaciones</span><div class="bar"><i class="a" style="width:15.4%"></i></div><em>US$ 20 M</em></div>
+    <p class="note">Dólares estadounidenses corrientes, sin ajustar por inflación. El estudio del proyecto estimó las compensaciones sociales en US$ 22,2 M, algo más de lo previsto en el préstamo.</p>
+   </div>
+  </div>
+  <div class="status">
+   <div class="st ok"><b>Préstamo CAF</b><span>Aprobado (oct. 2025), firmado (may. 2026), primer tramo pagado (ago. 2026)</span></div>
+   <div class="st warn"><b>Licitación</b><span>4 ofertas abiertas, sin adjudicar</span></div>
+   <div class="st no"><b>Autorización ambiental</b><span>Pendiente; Ambiente pidió más información a OSE</span></div>
+   <div class="st no"><b>Diálogo con vecinos</b><span>Reunión del 7/12 terminó sin acuerdo</span></div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="ctrl"><button id="openAll" type="button">Abrir todo</button><button id="closeAll" type="button">Cerrar todo</button></div>
+
+  <details open>
+   <summary><div><h2>1. Qué es la propuesta</h2><small>Una presa de hormigón sobre el arroyo Casupá, entre Florida y Lavalleja</small></div></summary>
+   <div class="body">
+    <p>OSE quiere construir una presa de hormigón compactado con rodillo, de unos 30 metros de alto, sobre el arroyo Casupá, afluente del río Santa Lucía. El muro iría unos 2 km aguas arriba del Paso de los Troncos, en el límite entre Florida y Lavalleja, a unos 10 km del pueblo de Casupá. El embalse sirve de reserva: en sequía se larga agua al Santa Lucía para que llegue a la toma de Aguas Corrientes.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Dato</th><th>Valor</th></tr></thead><tbody>
+     <tr><td data-l="Dato">Capacidad</td><td data-l="Valor">118 millones de m³</td></tr>
+     <tr><td data-l="Dato">Área inundada permanente</td><td data-l="Valor">2.126 ha (3.935 ha con zona de amortiguación)</td></tr>
+     <tr><td data-l="Dato">Monte nativo talado</td><td data-l="Valor">≈ 426 ha (20% del área inundada)</td></tr>
+     <tr><td data-l="Dato">Pastizal natural perdido</td><td data-l="Valor">≈ 787 ha</td></tr>
+     <tr><td data-l="Dato">Expropiaciones</td><td data-l="Valor">≈ 3.500 ha, unas 70 explotaciones según relevamiento vecinal</td></tr>
+     <tr><td data-l="Dato">Plazo de obra</td><td data-l="Valor">≈ 30 meses; inicio previsto primeros meses de 2027, fin en 2029</td></tr>
+     <tr><td data-l="Dato">Empleo</td><td data-l="Valor">≈ 700 puestos directos e indirectos (estimación de OSE)</td></tr>
+     <tr><td data-l="Dato">Población abastecida</td><td data-l="Valor">Sistema metropolitano: entre 1,6 y 2 millones de personas</td></tr>
+    </tbody></table></div>
+    <p>Forma parte del Plan de Ampliación del Sistema Metropolitano junto con la nueva potabilizadora de Aguas Corrientes (que reemplaza al proyecto Neptuno-Arazatí) y una séptima línea de bombeo. La idea no es nueva: hay una reserva de agua a favor de OSE en el arroyo desde 2013 (Resolución 103/013) y el gobierno de Vázquez dejó un proyecto con financiamiento en 2019, que el gobierno siguiente postergó para priorizar Arazatí.</p>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>2. Cronología y resoluciones</h2><small>De la reserva de agua de 2013 a las ofertas de noviembre de 2026</small></div></summary>
+   <div class="body"><div class="scroll"><table>
+    <thead><tr><th>Fecha</th><th>Qué pasó</th></tr></thead><tbody>
+     <tr><td class="d">24/09/2013</td><td>Resolución 103/013: reserva de agua del arroyo Casupá a favor de OSE.</td></tr>
+     <tr><td class="d">2019</td><td>Gobierno de Vázquez deja proyecto ejecutivo y préstamo; no se ejecuta.</td></tr>
+     <tr><td class="d">2023</td><td>Crisis hídrica en Montevideo y área metropolitana (agua salada en la canilla). Casupá vuelve al debate.</td></tr>
+     <tr><td class="d">08/09/2025</td><td>OSE y CAF firman acuerdo de cooperación por US$ 130 M (110 obra + 20 expropiaciones).</td></tr>
+     <tr><td class="d">30/09/2025</td><td>CAF llama a consultoría para continuar el trámite de Autorización Ambiental Previa (AAP).</td></tr>
+     <tr><td class="d">10/2025</td><td>Directorio de CAF aprueba el préstamo. Ortuño se reúne con vecinos de Gaetán.</td></tr>
+     <tr><td class="d">11/2025</td><td>Ambiente pide a OSE actualizar el estudio de impacto ambiental (calidad de agua, modelos hidrológicos, mitigación).</td></tr>
+     <tr><td class="d">08/12/2025</td><td>Ocho consorcios se presentan a la precalificación.</td></tr>
+     <tr><td class="d">22/05/2026</td><td>OSE y CAF firman el contrato de financiamiento.</td></tr>
+     <tr><td class="d">31/05/2026</td><td>Ortuño descarta frenar la licitación: “no va a haber construcción sin autorización ambiental”.</td></tr>
+     <tr><td class="d">06/2026</td><td>Directorio de OSE aprueba el pliego. Ambiente anuncia estudio con Udelar y expertos de Europa y Argentina para actualizar los estudios de 2013.</td></tr>
+     <tr><td class="d">07/2026</td><td>Demanda judicial de la oposición, gremiales y vecinos con pedido de medida cautelar.</td></tr>
+     <tr><td class="d">08–09/2026</td><td>CAF paga el primer tramo y ratifica su apoyo.</td></tr>
+     <tr><td class="d">29/10/2026</td><td>Primer taller sobre área protegida en Gaetán.</td></tr>
+     <tr><td class="d">23/11/2026</td><td>Apertura de ofertas, Licitación Pública Internacional N.º 27.250: cuatro consorcios.</td></tr>
+     <tr><td class="d">04/12/2026</td><td>Presidencia, Ambiente y MGAP presentan el área protegida reducida a ≈ 45.000 ha.</td></tr>
+     <tr><td class="d">07/12/2026</td><td>Caravana y reunión en el Club Social Casupá sin ministros; termina sin acuerdo.</td></tr>
+     <tr><td class="d">10/12/2026</td><td>Fratti y Ortuño, con respaldo del Secretariado del FA, ratifican la obra.</td></tr>
+    </tbody></table></div></div>
+  </details>
+
+  <details>
+   <summary><div><h2>3. El préstamo: cuánto, a quién y qué se aprobó</h2><small>Sí, está aprobado y ya hubo un primer desembolso</small></div></summary>
+   <div class="body">
+    <p>El préstamo es de CAF (Banco de Desarrollo de América Latina y el Caribe), no de un banco comercial. Lo toma OSE. Está aprobado por el directorio de CAF desde octubre de 2025, el contrato se firmó el 22 de mayo de 2026 y a fines de agosto de 2026 CAF pagó el primer tramo.</p>
+    <div class="cols">
+     <div class="box"><h4>Monto</h4>US$ 130 millones (dólares corrientes): 110 para la obra y 20 para expropiaciones. Aparte, CAF dio US$ 160.000 no reembolsables para el pliego y el informe ambiental, y otro crédito de US$ 63 M para “OSE 4.0” (modernización tecnológica).</div>
+     <div class="box"><h4>Condiciones</h4>CAF clasificó el proyecto como de <b>alto riesgo ambiental y social</b> y le puso ocho salvaguardas: reasentamiento de población, biodiversidad, gestión de impactos, entre otras. Tasa, plazo y período de gracia no aparecen en las fuentes públicas consultadas.</div>
+    </div>
+    <p>Hasta noviembre de 2026 OSE llevaba gastados unos US$ 3,5 M en expropiaciones, según Ámbito.</p>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>4. La licitación</h2><small>Cuatro consorcios, adjudicación atada al permiso ambiental</small></div></summary>
+   <div class="body">
+    <p>De ocho interesados en la precalificación quedaron cuatro, que presentaron ofertas el 23/11/2026. Los montos ofertados no se hicieron públicos en las notas consultadas.</p>
+    <ul>
+     <li><b>CCCC–YREC–Impacto</b> (China y Uruguay)</li>
+     <li><b>Consorcio Casupá</b>: Sinohydro 10 y Grinor</li>
+     <li><b>Rovella–CVC</b> (Argentina)</li>
+     <li><b>Consorcio Constructor de Presas Uruguay</b>: Traxpalco, Berkes y Toniolo Busnello</li>
+    </ul>
+    <p>OSE dice que adjudicará recién cuando tenga la Autorización Ambiental Previa. Eso implica que la audiencia pública obligatoria se hará con OSE como promotor de una obra ya licitada, algo que critican los opositores. El gobierno responde que el gobierno anterior hizo lo mismo con Arazatí: licitó en 2023 y tuvo el permiso ambiental en diciembre de 2024.</p>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>5. Área protegida de la cuenca alta</h2><small>De 67.000 a ≈ 45.000 ha, con límites a forestación y minería</small></div></summary>
+   <div class="body">
+    <p>Para cuidar la calidad del agua, el gobierno propone que la cuenca alta del Casupá entre al Sistema Nacional de Áreas Protegidas como “Área Protegida con Recursos Manejados”. Sería la primera área protegida creada para proteger una fuente de agua potable.</p>
+    <div class="row"><span>Propuesta inicial</span><div class="bar"><i class="a" style="width:100%"></i></div><em>67.000 ha</em></div>
+    <div class="row"><span>Propuesta 04/12</span><div class="bar"><i class="g" style="width:69.5%"></i></div><em>46.583 ha</em></div>
+    <p class="note">46.583 ha y 630 padrones es la cifra que mostraron los técnicos el 7/12; el comunicado oficial dice “aproximadamente 45.000”.</p>
+    <ul>
+     <li><b>Forestación:</b> los macizos pueden crecer hasta un 50% más, sin pinos. No cuenta para montes de abrigo y sombra ni sistemas silvopastoriles.</li>
+     <li><b>Minería:</b> prohibida, salvo proyectos con permiso ambiental vigente y extracción para uso en el predio o caminería rural.</li>
+     <li><b>Lo que no se exige:</b> Ambiente aclaró que no se prohíbe que el ganado tome agua de los arroyos ni se obliga a alambrar.</li>
+     <li><b>Apoyos:</b> asistencia técnica, agua y sombra para el ganado, capacitación e inversiones, con MGAP y OSE.</li>
+    </ul>
+    <p>El MGAP sostiene que el impacto sobre la producción y los ingresos sería “nulo o muy bajo”. La ARU discrepa: estima que la cuenca del Santa Lucía aporta el 28% de la producción agropecuaria nacional, contra el 14% que calcula el gobierno.</p>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>6. Reclamos de vecinos y productores</h2><small>Tierra, arraigo, costos ocultos y seguridad</small></div></summary>
+   <div class="body">
+    <div class="cols">
+     <div class="box"><h4>Vecinos de Casupá</h4>Grupo de productores (vocero Álvaro Rivadavia, sexta generación en la zona). Dicen que serían expulsados de sus tierras y que en la sequía de 2023 el arroyo tampoco tenía agua. Calculan un costo extra de US$ 6 a 8 M por año (caminos inundados, campos aislados, pérdida de productividad) que OSE no informa. Le llevaron cartas al presidente Orsi en enero y marzo de 2026 y marcharon a la Torre Ejecutiva en agosto.</div>
+     <div class="box"><h4>Pueblo Bolívar (Canelones)</h4>Menos de 200 habitantes, aguas abajo. Por un pedido de acceso a la información supieron que la presa es “categoría A” (daños serios si se rompe). Plantearon en Diputados que quedarían bajo agua en unos 30 minutos y que no hay plan de emergencia. También mencionan Fray Marcos y San Ramón.</div>
+     <div class="box"><h4>Gremiales rurales</h4>Federación Rural, ARU, Asociación Rural de Florida y Un Solo Uruguay. Rechazan la represa y el área protegida, hablan de incertidumbre jurídica y caída del valor de los campos. El presidente de la ARU acusó al gobierno de “mentirles” a los productores (3/12/2026).</div>
+     <div class="box"><h4>Reunión del 7/12/2026</h4>Caravana de tractores y caballos. En el Club Social Casupá no estuvieron los ministros Ortuño y Fratti; presentó la directora Verónica Piñeiro. Hubo abucheos y mucha gente se fue antes del final. Terminó sin acuerdo.</div>
+    </div>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>7. Lo que contestó el gobierno</h2><small>“Se mantiene el proyecto”</small></div></summary>
+   <div class="body">
+    <ul>
+     <li><b>Ortuño (Ambiente):</b> reconoce “impactos negativos” y promete compensación, mitigación e indemnizaciones según la ley. Dice que no habrá obra sin autorización ambiental. Denunció que el debate se politizó.</li>
+     <li><b>Fratti (MGAP):</b> pone por delante “el interés nacional”. Recuerda que el Parlamento y la Junta de Florida apoyaron decisiones sobre el proyecto por unanimidad.</li>
+     <li><b>Ferreri (OSE):</b> sostiene que no es un “capricho” y que los estudios técnicos la avalan como la mejor opción. OSE mantiene reuniones con las familias a expropiar.</li>
+     <li><b>Orsi:</b> “seguimos con la idea de hacer” la represa (setiembre 2026).</li>
+     <li><b>Argumento de fondo:</b> en 2023 peligraron la refinería de Ancap y la industria alimentaria; más reserva de agua dulce evita repetirlo.</li>
+    </ul>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>8. Oposición y vía judicial</h2><small>Demanda con pedido de cautelar, sin fallo conocido</small></div></summary>
+   <div class="body">
+    <p>En julio de 2026 el Partido Independiente presentó una demanda contra OSE y luego se sumaron dirigentes del Partido Nacional, el Colorado, el Constitucional Ambientalista y el PERI, junto con la Federación Rural, la Asociación Rural de Florida, vecinos y productores. Piden la “suspensión inmediata de toda actuación administrativa, contractual, financiera, presupuestal, licitatoria, expropiatoria o material” mientras no haya sentencia. Argumentan que se avanzó con préstamo, licitación y expropiaciones sin permiso ambiental.</p>
+    <p>En las fuentes consultadas no aparece una resolución judicial sobre la cautelar; la licitación siguió adelante.</p>
+    <p>Las alternativas que propone la oposición: tomar agua del Río de la Plata (Arazatí, Juan Lacaze u otra toma), aprovechar Aguas Corrientes o trasvasar desde el río Negro. Su argumento central es que Casupá sigue dependiendo de la misma cuenca del Santa Lucía, que en 2023 se secó, y que tras vaciarse tardaría de 8 a 16 meses en recuperarse. Hay que decir que el Partido Nacional también incluyó Casupá en su programa 2025–2030 y que Lacalle Pou habló de ella en 2024.</p>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>9. Análisis económico: ¿hay emisión? ¿de dónde sale la plata?</h2><small>Lectura propia a partir de cifras oficiales; no es asesoramiento</small></div></summary>
+   <div class="body">
+    <p><b>No hay emisión de dinero.</b> La obra se paga con un préstamo en dólares de un banco de desarrollo. Uruguay no financia su déficit imprimiendo pesos: el Banco Central trabaja con metas de inflación y el Estado cubre sus faltantes con deuda (bonos y organismos como CAF, BID o Banco Mundial). Lo que se genera es <b>deuda pública</b>, no pesos nuevos.</p>
+    <div class="cols">
+     <div class="box"><h4>Tamaño relativo</h4>US$ 130 M equivale a cerca del 4% del endeudamiento neto que tuvo el Gobierno Central en todo 2025 (US$ 3.079 M) y a bastante menos de un 0,5% del PIB. Además se desembolsa en unos tres años. No mueve por sí solo la deuda del país, que estaba en 56,5% del PIB a fines de 2025.</div>
+     <div class="box"><h4>Contexto fiscal</h4>Déficit fiscal estructural de 3,9% del PIB en 2025; meta de 4% en 2026, bajando a 2,6% en 2029. El ministro Oddone descartó la “motosierra” y habla de recortes “quirúrgicos”, protegiendo Infancia y Seguridad. Un ejemplo: se pasaron US$ 10 M de Colonización a otras áreas en la Rendición de Cuentas.</div>
+    </div>
+    <h3>Dónde puede impactar</h3>
+    <ul>
+     <li><b>Tarifas de OSE:</b> OSE devuelve el préstamo con lo que cobra. En enero de 2026 ya subió tarifas por encima de la inflación proyectada; más deuda presiona en esa dirección.</li>
+     <li><b>Riesgo cambiario:</b> la deuda es en dólares y OSE cobra en pesos. Si el dólar sube (cerró en $ 41,54 el 10/12/2026, récord del año), la cuota pesa más.</li>
+     <li><b>Pagos que se suman:</b> la nueva planta de Aguas Corrientes se paga aparte, con unos US$ 40 M por año durante ≈ 18,5 años (≈ US$ 740 M en total), y la represa de Solís Chico cuesta otros ≈ US$ 45 M. Casupá es una parte de un paquete mayor.</li>
+     <li><b>Costos fuera del presupuesto:</b> los vecinos estiman US$ 6–8 M anuales de pérdida productiva; el MGAP dice que el efecto sería mínimo. Si las expropiaciones superan los US$ 20 M (el estudio ya calculaba 22,2), la diferencia sale de OSE o de Rentas Generales.</li>
+     <li><b>Costo de no hacer nada:</b> la sequía de 2023 tuvo costos en salud, industria y compra de agua embotellada. Es el argumento principal del gobierno.</li>
+    </ul>
+    <p class="note">Las proporciones de este bloque son cálculos propios con las cifras citadas. Las condiciones financieras del préstamo (tasa y plazo) no estaban publicadas en las fuentes encontradas.</p>
+   </div>
+  </details>
+
+  <details>
+   <summary><div><h2>10. Preguntas abiertas</h2><small>Lo que todavía no se sabe</small></div></summary>
+   <div class="body"><ul>
+    <li>¿Cuándo sale la Autorización Ambiental Previa y con qué condiciones?</li>
+    <li>¿Cuándo es la audiencia pública obligatoria?</li>
+    <li>¿Cuánto ofertó cada consorcio?</li>
+    <li>¿Resolvió la Justicia la medida cautelar?</li>
+    <li>¿Habrá plan de emergencia para Bolívar, Fray Marcos y San Ramón?</li>
+    <li>¿Alcanzan US$ 20 M para expropiar unas 3.500 ha?</li>
+    <li>¿Se concreta la convocatoria de Ortuño y Fratti al Parlamento que anunció Da Silva?</li>
+   </ul></div>
+  </details>
+
+  <details>
+   <summary><div><h2>Fuentes</h2><small>Todas consultadas el 11/12/2026</small></div></summary>
+   <div class="body src"><ul id="srcs"></ul></div>
+  </details>
+ </div>
+</main>
+
+<script>
+{
+const S=[
+["Presidencia – Propuesta de ingreso Área Protegida Casupá (04/12/2026)","https://www.gub.uy/presidencia/comunicacion/noticias/propuesta-ingreso-area-protegida-casupa"],
+["OSE – Apertura de ofertas de la represa (23/11/2026)","https://www.ose.com.uy/noticias/ose-abrio-las-ofertas-para-la-construccion-de-la-represa-de-casupa"],
+["Presidencia – OSE recibirá préstamo de US$ 130 M (08/09/2025)","https://www.gub.uy/presidencia/comunicacion/noticias/ose-recibira-prestamo-130-millones-dolares-para-construccion-represa-casupa"],
+["Presidencia – Firma del contrato OSE–CAF","https://www.gub.uy/presidencia/comunicacion/noticias/ose-represa-casupa-financiamiento-caf"],
+["Presidencia – Ocho consorcios en la precalificación","https://www.gub.uy/presidencia/comunicacion/noticias/represa-casupa-ocho-consorcios-se-presentaron-para-participar-etapa"],
+["Ministerio de Ambiente – Resolución 103/013, reserva de agua","https://www.gub.uy/ministerio-ambiente/institucional/normativa/resolucion-103013-reserva-agua-favor-ose"],
+["CAF – Solicitud de propuesta para la AAP (30/09/2025)","https://www.caf.com/media/4678467/solicitud-de-propuesta-presa-arroyo-casupa-uruguay-_.pdf"],
+["MEF/Presidencia – Cumplimiento fiscal 2025 y metas","https://www.gub.uy/presidencia/comunicacion/noticias/mef-destaco-cumplimiento-proyecciones-2025-mantiene-metas-fiscales-para-ano"],
+["La Mañana – Fracasa instancia de diálogo (08/12/2026)","https://www.xn--lamaana-7za.uy/actualidad/fracasa-instancia-de-dialogo-entre-vecinos-de-casupa-y-el-gobierno/"],
+["Ámbito – El gobierno ratificó la construcción (10/12/2026)","https://www.ambito.com/uruguay/politica/el-gobierno-ratifico-la-construccion-casupa-pese-las-advertencias-ambientales-y-la-presion-del-agro-n6354643"],
+["Ámbito – Productores acusan a OSE de ocultar costos","https://www.ambito.com/c6348338"],
+["Ámbito – Cuatro ofertas en la licitación","https://www.ambito.com/uruguay/ose-recibio-cuatro-ofertas-la-licitacion-la-obra-la-represa-casupa-n6348605"],
+["Ámbito – Demanda judicial de opositores y productores","https://www.ambito.com/uruguay/dirigentes-opositores-y-productores-rurales-demandan-ose-la-justicia-frenar-la-represa-casupa-n6304643"],
+["Ámbito – El gobierno reconoció impactos negativos","https://www.ambito.com/uruguay/el-gobierno-reconocio-que-el-embalse-casupa-tendra-impactos-negativos-n6190034"],
+["Ámbito – Oddone y el enfoque quirúrgico del gasto","https://www.ambito.com/uruguay/gabriel-oddone-apuesta-al-enfoque-quirurgico-antes-que-la-motosierra-reducir-el-gasto-publico-n6270435"],
+["El Cronista – Oposición, productores y vecinos se unen","https://www.cronista.com/uruguay/politica-uy/dirigentes-de-la-oposicion-productores-rurales-y-vecinos-se-unen-para-frenar-la-represa-de-casupa/"],
+["El Observador – PI presentará demanda (07/07/2026)","https://www.elobservador.com.uy/nacional/partido-independiente-presentara-demanda-judicial-contra-ose-represa-casupa-y-piden-cautelar-suspender-nuevas-actividades-n6049997"],
+["El Observador – Adjudicación tras la autorización ambiental","https://www.elobservador.com.uy/represa-casupa-ose-adjudicara-la-licitacion-luego-que-la-obra-reciba-la-autorizacion-ambiental-n6048851"],
+["El Observador – Miedo en Bolívar","https://www.elobservador.com.uy/nacional/el-pueblo-tendria-30-minutos-ser-evacuado-el-miedo-los-vecinos-bolivar-canelones-la-represa-casupa-n6047904"],
+["El Observador – Pagos por las nuevas obras de agua","https://www.elobservador.com.uy/nacional/pagos-del-gobierno-nuevas-obras-agua-potable-seran-us-10-millones-menos-ano-que-lo-previsto-arazati-n6031711"],
+["El Observador – Pedidos de Ambiente a OSE","https://www.elobservador.com.uy/nacional/mejorar-la-informacion-la-calidad-del-agua-y-los-modelos-hidrologicos-los-pedidos-ambiente-ose-avanzar-la-represa-casupa-n6025275"],
+["Montevideo Portal – Gobierno ratifica avance (31/05/2026)","https://www.montevideo.com.uy/Noticias/Gobierno-ratifica-avance-de-Casupa-y-descarta-frenar-la-licitacion-uc963788"],
+["Montevideo Portal – Informe sobre seguridad de la presa","https://www.montevideo.com.uy/Noticias/-Grave-error--oposicion-salio-al-cruce-tras-criticas-del-FA-por-informe-de-Casupa-uc952122"],
+["Montevideo Portal – Detalles técnicos del proyecto","https://www.montevideo.com.uy/Noticias/OSE-convoca-a-empresas-para-construir-una-presa-sobre-arroyo-Casupa-detalles-del-proyecto-uc930909"],
+["Subrayado – Vecinos reclamaron ausencia de ministros","https://www.subrayado.com.uy/vecinos-casupa-reclamaron-la-ausencia-ministros-ambiente-y-ganaderia-reunion-den-la-cara-n1025487"],
+["Subrayado – Archivo de notas sobre la represa","https://www.subrayado.com.uy/represa-a15043"],
+["Dialogue Earth – Impactos ambientales","https://dialogue.earth/es/?p=60116042"],
+["Prensa Mercosur / La Mañana – Entrevista a Álvaro Rivadavia","https://prensamercosur.org/2025/11/26/en-sequia-de-2023-en-casupa-no-habia-agua-y-no-resolveria-el-suministro-en-zona-metropolitana/"],
+["Prensa Mercosur – US$ 22 M en compensaciones","https://prensamercosur.org/2025/09/03/casupa-dudas-de-los-vecinos-y-us-22-millones-que-no-se-sabe-si-daran-para-las-expropiaciones/"],
+["LaRed21 – Casupá en los planes de Lacalle Pou y Delgado","https://www.lr21.com.uy/politica/1501304-represa-casupa-lacalle-pou-partido-nacional-coalicion"]
+];
+const ul=document.getElementById('srcs');
+S.forEach(([t,u])=>{const li=document.createElement('li');const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';li.appendChild(a);ul.appendChild(li)});
+const all=()=>document.querySelectorAll('details');
+document.getElementById('openAll').onclick=()=>all().forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>all().forEach(d=>d.open=false);
+}
+</script>
+</body>
+</html>
