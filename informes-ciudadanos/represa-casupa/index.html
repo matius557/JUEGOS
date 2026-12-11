@@ -73,6 +73,15 @@ td.d{white-space:nowrap;font-weight:600}
 .cover img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 2px 0 var(--line)}
 .cartel{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-6deg);background:#ffb400;color:#101418;font:800 clamp(18px,2.4vw,24px)/1.1 Figtree,system-ui,sans-serif;letter-spacing:-.01em;padding:10px 18px;border:3px solid #101418;white-space:nowrap}
 .cover figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+#intro{position:fixed;inset:0;z-index:50;background:#0f2a52;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));cursor:pointer;transition:opacity .5s ease,visibility .5s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .in{position:relative;height:min(88svh,760px);max-width:92vw;aspect-ratio:720/1111}
+#intro img{width:100%;height:100%;object-fit:contain;display:block;border-radius:16px;animation:zoom 2.2s ease-out both}
+#intro .cartel{animation:sello .45s .35s cubic-bezier(.2,1.6,.4,1) both;font-size:clamp(20px,5vw,30px)}
+#intro small{position:absolute;bottom:-28px;left:0;right:0;text-align:center;color:#cfe0ff;font-size:13px}
+@keyframes zoom{from{transform:scale(1.04)}to{transform:scale(1)}}
+@keyframes sello{from{transform:translate(-50%,-50%) rotate(-6deg) scale(2.2);opacity:0}to{transform:translate(-50%,-50%) rotate(-6deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#intro img,#intro .cartel{animation:none}}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;background:var(--panel);border:1px solid var(--line);margin-right:4px}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
 button{font:600 15px Figtree,system-ui,sans-serif;padding:10px 14px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -82,6 +91,7 @@ button:hover{border-color:var(--blue)}
 </head>
 <body>
 
+<div id="intro" role="button" aria-label="Saltear introducción" tabindex="0"><div class="in"><img id="introImg" alt="Portada del informe Represa de Casupá"><span class="cartel">Informe de divulgación</span><small>Tocá para entrar</small></div></div>
 <header class="band top">
  <div class="wrap">
   <div class="hero">
@@ -378,6 +388,10 @@ const S=[
 ];
 const ul=document.getElementById('srcs');
 S.forEach(([t,u])=>{const li=document.createElement('li');const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';li.appendChild(a);ul.appendChild(li)});
+const intro=document.getElementById('intro');
+document.getElementById('introImg').src=document.querySelector('.cover img').src;
+let gone=false;const hide=()=>{if(gone)return;gone=true;intro.classList.add('out');setTimeout(()=>intro.remove(),600)};
+setTimeout(hide,2000);intro.addEventListener('click',hide);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape')hide()});
 const all=()=>document.querySelectorAll('details');
 document.getElementById('openAll').onclick=()=>all().forEach(d=>d.open=true);
 document.getElementById('closeAll').onclick=()=>all().forEach(d=>d.open=false);
